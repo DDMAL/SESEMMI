@@ -79,6 +79,9 @@ export const en = {
     thinking: "Thinking…",
   },
   results: {
+    releaseDownloads: "LinkedMusic v4 downloads",
+    sourcesAndReuse: "Data sources and reuse",
+    downloadWeimar: "Download Weimar data (.ttl)",
     searchNotes: "Search notes and limitations",
     title: "Results",
     emptyState: "Run a query to explore music metadata",

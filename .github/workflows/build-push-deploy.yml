@@ -20,6 +20,9 @@ jobs:
             context: .
             file: ./Dockerfile
             target: runner
+            build_args: |
+              NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL }}
+              NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL }}
           - name: sesemmi-llm
             context: ./llm-service
             file: ./llm-service/Dockerfile
@@ -52,6 +55,7 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
           target: ${{ matrix.target }}
+          build-args: ${{ matrix.build_args }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

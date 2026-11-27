@@ -79,6 +79,9 @@ export const de: Dictionary = {
     thinking: "Denkt nach…",
   },
   results: {
+    releaseDownloads: "Downloads für LinkedMusic v4",
+    sourcesAndReuse: "Datenquellen und Nachnutzung",
+    downloadWeimar: "Weimar-Daten herunterladen (.ttl)",
     searchNotes: "Hinweise und Einschränkungen zur Suche",
     title: "Ergebnisse",
     emptyState: "Führen Sie eine Abfrage aus, um Musikmetadaten zu erkunden",
