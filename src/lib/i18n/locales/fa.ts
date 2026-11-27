@@ -78,7 +78,7 @@ export const fa: Dictionary = {
     thinking: "در حال فکر کردن…",
   },
   results: {
-    releaseDownloads: "دریافت فایل‌های LinkedMusic v4",
+    releaseDownloads: "دریافت فایل‌های LinkedMusic Database 1.0",
     sourcesAndReuse: "منابع داده و شرایط استفادهٔ مجدد",
     downloadWeimar: "دریافت داده‌های وایمار (‎.ttl)",
     searchNotes: "یادداشت‌ها و محدودیت‌های جستجو",

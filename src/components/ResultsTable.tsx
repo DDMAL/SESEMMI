@@ -24,8 +24,8 @@ function ResultsShell({
   children: React.ReactNode;
 }) {
   const { t } = useI18n();
-  const noticeUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL?.trim();
-  const weimarUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL?.trim();
+  const noticeUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_0_NOTICE_URL?.trim();
+  const weimarUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_0_WEIMAR_URL?.trim();
 
   return (
     <div className="flex flex-1 flex-col gap-3">

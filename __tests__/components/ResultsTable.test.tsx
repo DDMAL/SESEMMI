@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ResultsTable } from "@/components/ResultsTable";
 import { LanguageProvider } from "@/lib/i18n/context";
 
-const notice = "http://localhost/v4/NOTICE.md";
-const weimar = "http://localhost/v4/weimar-jazz-database.ttl";
+const notice = "http://localhost/1.0/NOTICE.md";
+const weimar = "http://localhost/1.0/weimar-jazz-database.ttl";
 
 function renderResults(values: string[]) {
   const data = {
@@ -20,16 +20,16 @@ function renderResults(values: string[]) {
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("LinkedMusic v4 Results links", () => {
+describe("LinkedMusic Database 1.0 Results links", () => {
   it.each([
     { values: ["Example"], message: "1 row" },
     { values: [], message: "Query returned 0 results" },
   ])("includes both file links alongside $message", ({ values, message }) => {
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL", notice);
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL", weimar);
+    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_0_NOTICE_URL", notice);
+    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_0_WEIMAR_URL", weimar);
     const html = renderResults(values);
     expect(html).toContain(message);
-    expect(html).toContain("LinkedMusic v4 downloads");
+    expect(html).toContain("LinkedMusic Database 1.0 downloads");
     expect(html).toContain(`href="${notice}"`);
     expect(html).toContain("Data sources and reuse");
     expect(html).toContain(`href="${weimar}"`);
@@ -41,11 +41,13 @@ describe("LinkedMusic v4 Results links", () => {
     { noticeUrl: notice, weimarUrl: "" },
     { noticeUrl: "  ", weimarUrl: weimar },
   ])("omits unconfigured release links", ({ noticeUrl, weimarUrl }) => {
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL", noticeUrl);
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL", weimarUrl);
+    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_0_NOTICE_URL", noticeUrl);
+    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_0_WEIMAR_URL", weimarUrl);
     const html = renderResults([]);
     expect(html.includes("Data sources and reuse")).toBe(Boolean(noticeUrl?.trim()));
     expect(html.includes("Download Weimar data (.ttl)")).toBe(Boolean(weimarUrl));
-    expect(html.includes("LinkedMusic v4 downloads")).toBe(Boolean(noticeUrl?.trim() || weimarUrl));
+    expect(html.includes("LinkedMusic Database 1.0 downloads")).toBe(
+      Boolean(noticeUrl?.trim() || weimarUrl),
+    );
   });
 });

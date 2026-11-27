@@ -12,6 +12,8 @@ jobs:
   build:
     name: Build ${{ matrix.name }}
     runs-on: ubuntu-latest
+    outputs:
+      app_digest: ${{ matrix.name == 'sesemmi-app' && steps.image.outputs.digest || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -21,8 +23,8 @@ jobs:
             file: ./Dockerfile
             target: runner
             build_args: |
-              NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V4_NOTICE_URL }}
-              NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V4_WEIMAR_URL }}
+              NEXT_PUBLIC_LINKEDMUSIC_V1_0_NOTICE_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V1_0_NOTICE_URL }}
+              NEXT_PUBLIC_LINKEDMUSIC_V1_0_WEIMAR_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V1_0_WEIMAR_URL }}
           - name: sesemmi-llm
             context: ./llm-service
             file: ./llm-service/Dockerfile
@@ -50,6 +52,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
+        id: image
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
@@ -75,11 +78,13 @@ jobs:
           chmod 600 ~/.kube/config
 
       - name: Roll deployments to the built image
+        env:
+          APP_DIGEST: ${{ needs.build.outputs.app_digest }}
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           TAG="sha-${{ github.sha }}"
-          kubectl set image deployment/app app=ghcr.io/${OWNER}/sesemmi-app:${TAG} -n sesemmi
-          kubectl set image deployment/llm llm=ghcr.io/${OWNER}/sesemmi-llm:${TAG} -n sesemmi
+          kubectl set image deployment/app "app=ghcr.io/${OWNER}/sesemmi-app@${APP_DIGEST:?missing app image digest}" -n sesemmi
+          kubectl set image deployment/llm "llm=ghcr.io/${OWNER}/sesemmi-llm:${TAG}" -n sesemmi
 
       - name: Wait for rollout
         run: |
