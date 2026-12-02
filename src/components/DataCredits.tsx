@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -96,8 +97,19 @@ export function DataCreditsLink() {
 export function DataCredits() {
   const { dict } = useI18n();
   const { credits } = dict;
+  const introRef = useRef<HTMLParagraphElement>(null);
   const releaseUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_1_RELEASE_URL?.trim();
   const weimarUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL?.trim();
+
+  // On a direct visit the browser can process the fragment before the panel mounts.
+  useEffect(() => {
+    const intro = introRef.current;
+    const panel = intro?.closest("details");
+    if (window.location.hash === `#${creditsId}` && intro && panel && !panel.open) {
+      panel.open = true;
+      intro.focus();
+    }
+  }, []);
 
   return (
     <details className="rounded-xl border border-indigo-200 bg-indigo-50/50 text-sm text-slate-700">
@@ -105,7 +117,7 @@ export function DataCredits() {
         {credits.title}
       </summary>
       <div className="space-y-3 px-4 pb-4">
-        <p id={creditsId} tabIndex={-1} className="scroll-mt-12">
+        <p ref={introRef} id={creditsId} tabIndex={-1} className="scroll-mt-12">
           {credits.intro}
         </p>
         {releaseUrl && (
