@@ -1,55 +1,77 @@
+import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ResultsTable } from "@/components/ResultsTable";
 import { LanguageProvider } from "@/lib/i18n/context";
 
-const notice = "https://zenodo.org/records/24694176/files/NOTICE.md?download=1";
-const weimar = "https://zenodo.org/records/24694176/files/weimar-jazz-database.ttl?download=1";
+const release = "https://zenodo.org/records/24694176";
+const weimar = release + "/files/weimar-jazz-database.ttl?download=1";
+const releaseKey = "NEXT_PUBLIC_LINKEDMUSIC_V1_1_RELEASE_URL";
+const weimarKey = "NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL";
+const data = (values: string[]) => ({
+  head: { vars: ["title"] },
+  results: { bindings: values.map((value) => ({ title: { type: "literal", value } })) },
+});
 
-function renderResults(values: string[]) {
-  const data = {
-    head: { vars: ["title"] },
-    results: { bindings: values.map((value) => ({ title: { type: "literal", value } })) },
-  };
+function renderResults(props: Partial<ComponentProps<typeof ResultsTable>> = {}) {
   return renderToStaticMarkup(
     <LanguageProvider>
-      <ResultsTable data={data} isError={false} error={null} isPending={false} />
+      <ResultsTable data={null} isError={false} error={null} isPending={false} {...props} />
     </LanguageProvider>,
   );
 }
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe("LinkedMusic Database 1.1 Results links", () => {
+describe("Data credits & downloads", () => {
   it.each([
-    { values: ["Example"], message: "1 row" },
-    { values: [], message: "Query returned 0 results" },
-  ])("includes both file links alongside $message", ({ values, message }) => {
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL", notice);
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL", weimar);
-    const html = renderResults(values);
-    expect(html).toContain(message);
-    expect(html).toContain("LinkedMusic Database 1.1 downloads");
-    expect(html).toContain(`href="${notice}"`);
-    expect(html).toContain("Data sources and reuse");
-    expect(html).toContain(`href="${weimar}"`);
-    expect(html).toContain("Download Weimar data (.ttl)");
+    { state: "idle", props: {}, marker: "Run a query" },
+    { state: "loading", props: { isPending: true }, marker: "animate-pulse" },
+    {
+      state: "error",
+      props: { isError: true, error: Error("Endpoint offline") },
+      marker: "Endpoint offline",
+    },
+    {
+      state: "populated",
+      props: { data: data(["Thriving on a Riff"]) },
+      marker: "Thriving on a Riff",
+    },
+    { state: "zero rows", props: { data: data([]) }, marker: "Query returned 0 results" },
+  ])("keeps the directory and configured links in the $state state", ({ props, marker }) => {
+    vi.stubEnv(releaseKey, " " + release + " ");
+    vi.stubEnv(weimarKey, " " + weimar + " ");
+    const html = renderResults(props);
+    expect(html).toContain(marker);
+    expect(html).toContain("Data credits &amp; downloads");
+    const releaseLinks = Array.from(
+      html.matchAll(/href="(https:\/\/zenodo\.org[^"]*)"/g),
+      (match) => match[1],
+    );
+    expect(releaseLinks).toEqual([release, weimar]);
+    const entries = html.match(/<dt\b[\s\S]*?<\/dd>/g) ?? [];
+    expect(entries).toHaveLength(12);
+    const weimarEntry = entries.find((entry) => entry.includes("Weimar Jazz Database"));
+    expect(weimarEntry).toContain(`href="${weimar}"`);
   });
 
   it.each([
-    { noticeUrl: "", weimarUrl: undefined },
-    { noticeUrl: notice, weimarUrl: "" },
-    { noticeUrl: notice, weimarUrl: "  " },
-    { noticeUrl: undefined, weimarUrl: "  " },
-    { noticeUrl: "  ", weimarUrl: weimar },
-  ])("omits unconfigured release links", ({ noticeUrl, weimarUrl }) => {
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL", noticeUrl);
-    vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL", weimarUrl);
-    const html = renderResults([]);
-    expect(html.includes("Data sources and reuse")).toBe(Boolean(noticeUrl?.trim()));
-    expect(html.includes("Download Weimar data (.ttl)")).toBe(Boolean(weimarUrl?.trim()));
-    expect(html.includes("LinkedMusic Database 1.1 downloads")).toBe(
-      Boolean(noticeUrl?.trim() || weimarUrl?.trim()),
-    );
+    [undefined, undefined],
+    ["  ", ""],
+    [release, undefined],
+    [release, "  "],
+    [undefined, weimar],
+    ["  ", weimar],
+  ])("keeps credits and omits only unconfigured links (%s, %s)", (record, file) => {
+    vi.stubEnv(releaseKey, record);
+    vi.stubEnv(weimarKey, file);
+    const html = renderResults();
+    expect(html).toContain("Data credits &amp; downloads");
+    expect(html.match(/<dt\b/g)).toHaveLength(12);
+    expect(html.includes("Open LinkedMusic Database 1.1 on Zenodo")).toBe(Boolean(record?.trim()));
+    expect(html.includes("Download Weimar data (.ttl)")).toBe(Boolean(file?.trim()));
+    expect(html).toContain("The Jazzomat Research Project");
+    expect(html).toContain("https://opendatacommons.org/licenses/odbl/1-0/");
+    expect(html).not.toMatch(/href="\s*"/);
   });
 });

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import type { SparqlResults } from "@/lib/sparql/virtuoso";
+import { DataCredits } from "@/components/DataCredits";
 import { EntityDetail } from "@/components/EntityDetail";
 import { extractQid, fetchLabels } from "@/lib/wikidata";
 import { useI18n } from "@/lib/i18n/context";
@@ -24,8 +25,6 @@ function ResultsShell({
   children: React.ReactNode;
 }) {
   const { t } = useI18n();
-  const noticeUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL?.trim();
-  const weimarUrl = process.env.NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL?.trim();
 
   return (
     <div className="flex flex-1 flex-col gap-3">
@@ -33,33 +32,9 @@ function ResultsShell({
         <span className="text-xs font-semibold tracking-widest text-slate-600 uppercase">
           {t("results.title")}
         </span>
-        {(noticeUrl || weimarUrl) && (
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
-            <span className="font-medium text-slate-600">{t("results.releaseDownloads")}</span>
-            {noticeUrl && (
-              <a
-                href={noticeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-600 underline underline-offset-2 hover:text-indigo-700"
-              >
-                {t("results.sourcesAndReuse")}
-              </a>
-            )}
-            {weimarUrl && (
-              <a
-                href={weimarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-600 underline underline-offset-2 hover:text-indigo-700"
-              >
-                {t("results.downloadWeimar")}
-              </a>
-            )}
-          </div>
-        )}
         {action && <div className="ms-auto">{action}</div>}
       </div>
+      <DataCredits />
       {children}
     </div>
   );

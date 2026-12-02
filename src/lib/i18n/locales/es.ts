@@ -78,10 +78,39 @@ export const es: Dictionary = {
     regenerate: "Regenerar SPARQL con estos ajustes ↑",
     thinking: "Pensando…",
   },
-  results: {
-    releaseDownloads: "Descargas de LinkedMusic Database 1.1",
-    sourcesAndReuse: "Fuentes de datos y condiciones de reutilización",
+  credits: {
+    title: "Créditos y descargas de datos",
+    intro:
+      "LinkedMusic Database 1.1 adapta metadatos de catálogo de estas doce colecciones. La publicación incluye los archivos RDF y las instrucciones de cita completas en NOTICE.md. Las imágenes, partituras y grabaciones enlazadas tienen sus propias condiciones.",
+    release: "Abrir LinkedMusic Database 1.1 en Zenodo",
     downloadWeimar: "Descargar los datos de Weimar (.ttl)",
+    sources: {
+      cantusDb:
+        "Reconoce a Ruth Steiner, Terence Bailey y Debra Lacoste en la dirección, a Jan Koláček y McGill DDMAL en el desarrollo y al proyecto Digital Analysis of Chant Transmission (DACT), dirigido por Jennifer Bain. Para cada inventario, cita a quienes lo indexaron y editaron, su enlace permanente y la fecha de consulta. Comparte las adaptaciones con fines no comerciales bajo la misma licencia.",
+      cantusIndex:
+        "Reconoce a Debra Lacoste, Jan Koláček, DACT y a las bases de datos y personas que contribuyeron a los registros. Conserva los identificadores Cantus y los enlaces a las fuentes. Comparte las adaptaciones con fines no comerciales bajo la misma licencia.",
+      diamm:
+        "DIAMM autorizó a LinkedMusic a publicar esta exportación del catálogo en Zenodo. Cita a DIAMM y enlaza los registros utilizados. Consulta a DIAMM sobre otros usos y a la institución depositaria sobre las imágenes de manuscritos.",
+      digThatLick:
+        "Reconoce a Dig That Lick y cita a Dixon et al. (2021), History of Recorded Jazz: DTL1000, 1920–2020. Aplica las condiciones del conjunto de datos original a los metadatos de solos y pistas.",
+      jukebox:
+        "Reconoce a Global Jukebox, la Association for Cultural Equity, Alan Lomax y los investigadores originales. Cita los conjuntos de datos utilizados y a Wood et al. (2022), e indica la URL del proyecto y la fecha de consulta. CC BY cubre los metadatos descriptivos.",
+      musicBrainz:
+        "Reconoce a MusicBrainz y a sus colaboradores a través de la MetaBrainz Foundation. Los datos principales se ofrecen bajo CC0. Las asignaciones de géneros aportadas por usuarios se rigen por CC BY-NC-SA 3.0. Indica los cambios y comparte las adaptaciones de esas asignaciones con fines no comerciales bajo la misma licencia.",
+      apSearch:
+        "Reconoce a NFDI4Culture, Arab Phonogram Search, BBAW y los archivos participantes, entre ellos Endangered Languages Archive y Staatliche Museen zu Berlin. CC0 cubre los metadatos integrados. Consulta cada registro para conocer los derechos sobre el material descrito.",
+      detmold:
+        "Reconoce a NFDI4Culture y al proyecto Detmolder Hoftheater del Musikwissenschaftliches Seminar Detmold/Paderborn. CC0 cubre los metadatos integrados. Consulta cada registro para conocer los derechos sobre el material descrito.",
+      musiconn:
+        "Reconoce a NFDI4Culture, musiconn.performance y SLUB Dresden. CC0 cubre los metadatos integrados. Consulta cada registro para conocer los derechos sobre el material descrito.",
+      rism: "Cita al RISM cuando publiques datos del catálogo o resultados de consultas. Incluye el tipo, el identificador y el enlace permanente del registro, junto con la sigla de la institución y la signatura cuando estén disponibles.",
+      simssa:
+        "SIMSSA autorizó a LinkedMusic a distribuir esta exportación del catálogo. Reconoce al proyecto SIMSSA Database y conserva los créditos y las condiciones de los catálogos de origen. Consulta la licencia de cada partitura o archivo enlazado.",
+      weimar:
+        "Contiene información de la Weimar Jazz Database, © 2012–2017 The Jazzomat Research Project. La adaptación RDF de LinkedMusic se ofrece bajo ODbL 1.0 y el contenido individual bajo DbCL 1.0. Para usar los resultados públicamente, cita a Weimar, enlaza la ODbL y ofrece la base derivada o las modificaciones que cumplan el apartado 4.6.",
+    },
+  },
+  results: {
     searchNotes: "Notas y limitaciones de la búsqueda",
     title: "Resultados",
     emptyState: "Ejecuta una consulta para explorar los metadatos musicales",

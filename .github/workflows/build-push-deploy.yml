@@ -23,7 +23,7 @@ jobs:
             file: ./Dockerfile
             target: runner
             build_args: |
-              NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL }}
+              NEXT_PUBLIC_LINKEDMUSIC_V1_1_RELEASE_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V1_1_RELEASE_URL }}
               NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL=${{ vars.NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL }}
           - name: sesemmi-llm
             context: ./llm-service

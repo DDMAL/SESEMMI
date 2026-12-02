@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { DataCreditsLink } from "@/components/DataCredits";
 import { createPortal } from "react-dom";
 import { Spinner } from "@/components/Spinner";
 import { StepsPanel } from "@/components/StepsPanel";
@@ -169,13 +170,16 @@ export function ConversationPanel({ flow, highlight }: ConversationPanelProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <label
-          htmlFor="nl-input"
-          className="text-xs font-semibold uppercase tracking-widest text-slate-600"
-        >
-          {t("conversation.label")}
-        </label>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <label
+            htmlFor="nl-input"
+            className="text-xs font-semibold uppercase tracking-widest text-slate-600"
+          >
+            {t("conversation.label")}
+          </label>
+          <DataCreditsLink />
+        </div>
         <div className="flex items-center gap-2">
           {(phase === "idle" || phase === "done") && (
             <>

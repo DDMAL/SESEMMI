@@ -78,10 +78,39 @@ export const en = {
     regenerate: "Regenerate SPARQL with these refinements ↑",
     thinking: "Thinking…",
   },
-  results: {
-    releaseDownloads: "LinkedMusic Database 1.1 downloads",
-    sourcesAndReuse: "Data sources and reuse",
+  credits: {
+    title: "Data credits & downloads",
+    intro:
+      "LinkedMusic Database 1.1 adapts catalogue metadata from these twelve collections. The release includes the RDF files and full citation instructions in NOTICE.md. Linked images, scores and recordings have their own terms.",
+    release: "Open LinkedMusic Database 1.1 on Zenodo",
     downloadWeimar: "Download Weimar data (.ttl)",
+    sources: {
+      cantusDb:
+        "Credit directors Ruth Steiner, Terence Bailey and Debra Lacoste, developers Jan Koláček and McGill DDMAL, and Digital Analysis of Chant Transmission (DACT), led by Jennifer Bain. For an inventory, cite its indexers, editors, permalink and access date. Share adaptations noncommercially under the same licence.",
+      cantusIndex:
+        "Credit Debra Lacoste, Jan Koláček, DACT and the contributing databases and contributors. Keep the Cantus IDs and source links. Share adaptations noncommercially under the same licence.",
+      diamm:
+        "DIAMM permitted LinkedMusic to publish this catalogue export on Zenodo. Credit DIAMM and link to the records used. Contact DIAMM about further reuse and the holding institution about manuscript images.",
+      digThatLick:
+        "Credit Dig That Lick and cite Dixon et al. (2021), History of Recorded Jazz: DTL1000, 1920–2020. Follow the original dataset terms for the solo and track metadata.",
+      jukebox:
+        "Credit the Global Jukebox, the Association for Cultural Equity, Alan Lomax and the original researchers. Cite the datasets used and Wood et al. (2022), and give the project URL and access date. CC BY covers the descriptive metadata.",
+      musicBrainz:
+        "Credit MusicBrainz and its contributors via the MetaBrainz Foundation. Core data carry CC0. User-contributed genre assignments carry CC BY-NC-SA 3.0. Identify changes and share adaptations of those assignments noncommercially under the same licence.",
+      apSearch:
+        "Credit NFDI4Culture, Arab Phonogram Search, BBAW and the contributing archives, including the Endangered Languages Archive and Staatliche Museen zu Berlin. CC0 covers the integrated metadata. See each record for rights in the material it describes.",
+      detmold:
+        "Credit NFDI4Culture and the Detmolder Hoftheater project at the Musikwissenschaftliches Seminar Detmold/Paderborn. CC0 covers the integrated metadata. See each record for rights in the material it describes.",
+      musiconn:
+        "Credit NFDI4Culture, musiconn.performance and SLUB Dresden. CC0 covers the integrated metadata. See each record for rights in the material it describes.",
+      rism: "Credit RISM when publishing catalogue data or query results. Cite the record type, ID and permalink, with the institution siglum and shelfmark where available.",
+      simssa:
+        "SIMSSA permitted LinkedMusic to distribute this catalogue export. Credit the SIMSSA Database project and retain the originating catalogues’ credits and terms. Check the licence of each score or linked file.",
+      weimar:
+        "Contains information from the Weimar Jazz Database, © 2012–2017 The Jazzomat Research Project. The LinkedMusic RDF adaptation is under ODbL 1.0 and individual contents are under DbCL 1.0. When using results publicly, credit Weimar, link to ODbL and offer the derivative or qualifying alterations under §4.6.",
+    },
+  },
+  results: {
     searchNotes: "Search notes and limitations",
     title: "Results",
     emptyState: "Run a query to explore music metadata",
