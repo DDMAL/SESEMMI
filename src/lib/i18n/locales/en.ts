@@ -79,7 +79,7 @@ export const en = {
     thinking: "Thinking…",
   },
   results: {
-    releaseDownloads: "LinkedMusic Database 1.0 downloads",
+    releaseDownloads: "LinkedMusic Database 1.1 downloads",
     sourcesAndReuse: "Data sources and reuse",
     downloadWeimar: "Download Weimar data (.ttl)",
     searchNotes: "Search notes and limitations",

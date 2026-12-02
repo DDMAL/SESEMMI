@@ -82,7 +82,7 @@ export const fr: Dictionary = {
     thinking: "Réflexion…",
   },
   results: {
-    releaseDownloads: "Téléchargements de LinkedMusic Database 1.0",
+    releaseDownloads: "Téléchargements de LinkedMusic Database 1.1",
     sourcesAndReuse: "Sources des données et conditions de réutilisation",
     downloadWeimar: "Télécharger les données de Weimar (.ttl)",
     searchNotes: "Remarques et limites de la recherche",
