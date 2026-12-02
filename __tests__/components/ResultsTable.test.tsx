@@ -39,15 +39,17 @@ describe("LinkedMusic Database 1.1 Results links", () => {
   it.each([
     { noticeUrl: "", weimarUrl: undefined },
     { noticeUrl: notice, weimarUrl: "" },
+    { noticeUrl: notice, weimarUrl: "  " },
+    { noticeUrl: undefined, weimarUrl: "  " },
     { noticeUrl: "  ", weimarUrl: weimar },
   ])("omits unconfigured release links", ({ noticeUrl, weimarUrl }) => {
     vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_NOTICE_URL", noticeUrl);
     vi.stubEnv("NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL", weimarUrl);
     const html = renderResults([]);
     expect(html.includes("Data sources and reuse")).toBe(Boolean(noticeUrl?.trim()));
-    expect(html.includes("Download Weimar data (.ttl)")).toBe(Boolean(weimarUrl));
+    expect(html.includes("Download Weimar data (.ttl)")).toBe(Boolean(weimarUrl?.trim()));
     expect(html.includes("LinkedMusic Database 1.1 downloads")).toBe(
-      Boolean(noticeUrl?.trim() || weimarUrl),
+      Boolean(noticeUrl?.trim() || weimarUrl?.trim()),
     );
   });
 });
