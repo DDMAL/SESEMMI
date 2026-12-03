@@ -105,7 +105,7 @@ export default function Home() {
           </span>
         </div>
         <a
-          href="https://zenodo.org/records/24694176"
+          href="/linkedmusic-database"
           target="_blank"
           rel="noopener noreferrer"
           className="col-span-2 row-start-2 ms-8 w-fit text-xs text-indigo-600 underline underline-offset-2 hover:text-indigo-700 sm:ms-0 sm:shrink-0"
