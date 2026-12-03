@@ -27,7 +27,7 @@ Ingress (nginx class, TLS) ──▶ Service app:80 ──▶ Deployment app (Ne
 | `postgres.yaml` | `Deployment` + `Service` postgres (ephemeral `emptyDir`) |
 | `ollama.yaml` | `Deployment` + `Service` ollama (CPU, ephemeral; auto-pulls the embedding model for RAG) |
 | `llm.yaml` | `Deployment` + `Service` llm (waits for postgres) |
-| `app.yaml` | `Deployment` app (2 replicas with the Zenodo preview mounted) |
+| `app.yaml` | `Deployment` app (2 replicas) |
 | `app-service.yaml` | `Service` app |
 | `ingress.yaml` | `Ingress` sesemmi (nginx class, TLS stub) |
 
@@ -51,22 +51,6 @@ Ingress (nginx class, TLS) ──▶ Service app:80 ──▶ Deployment app (Ne
 2. **Fill in `secret.yaml`** — replace every `CHANGE_ME` (`POSTGRES_PASSWORD`,
    `DATABASE_URL` password must match it, `DASHSCOPE_API_KEY`, `LLM_API_KEY`). Prefer
    sealed-secrets / external-secrets for real environments rather than committing values.
-
-   Create the app's anonymous dataset link from a local file containing the Zenodo
-   **view-only** share URL. Each public header click gives the visitor that URL.
-   Use the same command to rotate the link. The app reads the new value once
-   Kubernetes updates the mounted file.
-
-   ```sh
-   kubectl -n sesemmi create secret generic linkedmusic-preview \
-     --from-file=url=/path/to/zenodo-preview-url --dry-run=client -o yaml |
-     kubectl apply --server-side --field-manager=linkedmusic-preview -f -
-   ```
-
-   The app can start without this Secret. If the file is missing or malformed,
-   the header link returns HTTP 503. To verify a rollout, open the header link
-   in a signed-out browser and check that Zenodo lists **Anonymous for peer review**
-   as the sole creator.
 
 3. **Set your host + TLS** in `ingress.yaml` (replace `sesemmi.example.com`; enable the
    `cert-manager.io/cluster-issuer` annotation, or provide your own `sesemmi-tls` secret).
@@ -93,6 +77,12 @@ Ollama pod restart.
 Startup ordering: `llm` does not wait for Ollama, so if it starts first its RAG seeding fails and
 the pod restarts until Ollama is Ready — k8s self-heals. To disable RAG entirely instead, set
 `RAG_ENABLED=false` (then Ollama is unused).
+
+## Dataset link
+
+The public header links directly to Zenodo. To change the destination after peer review,
+update `linkedMusicDatabaseUrl` in [the app header](../src/app/page.tsx). A merge to
+`main` deploys the updated link through GitHub Actions.
 
 ## Verify
 

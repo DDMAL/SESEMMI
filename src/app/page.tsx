@@ -12,6 +12,9 @@ import { useExecuteSparql } from "@/hooks/useExecuteSparql";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useI18n } from "@/lib/i18n/context";
 
+const linkedMusicDatabaseUrl =
+  "https://zenodo.org/records/24763446?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjViZWRmOTViLTgzZjUtNGMzMi1iNzhjLWUwM2NhMTNhNzhlOSIsImRhdGEiOnt9LCJyYW5kb20iOiI1N2U1MjhmMzYxM2RiM2ExYWMxNTU2MTczYzhmNmRkNCJ9.L8hLHp2wG1RkWoqqsRdGAt1OpZ1Ld0olYXgiseskfGGTarOxh9CeHm4BfP4VwcdCQwwXRR9wJxhBVXjwcgB0nw";
+
 const glassPanel = {
   background: "var(--surface-glass)",
   backdropFilter: "blur(20px)",
@@ -105,7 +108,7 @@ export default function Home() {
           </span>
         </div>
         <a
-          href="/linkedmusic-database"
+          href={linkedMusicDatabaseUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="col-span-2 row-start-2 ms-8 w-fit text-xs text-indigo-600 underline underline-offset-2 hover:text-indigo-700 sm:ms-0 sm:shrink-0"
