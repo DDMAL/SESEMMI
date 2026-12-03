@@ -30,9 +30,6 @@ ARG VIRTUOSO_ENDPOINT=http://placeholder:8890/sparql
 ENV VIRTUOSO_ENDPOINT=$VIRTUOSO_ENDPOINT
 ARG LLM_API_KEY=placeholder
 ENV LLM_API_KEY=$LLM_API_KEY
-# Public release and Weimar file URLs are embedded in the client bundle by Next.js.
-ARG NEXT_PUBLIC_LINKEDMUSIC_V1_1_RELEASE_URL
-ARG NEXT_PUBLIC_LINKEDMUSIC_V1_1_WEIMAR_URL
 RUN npm run build
 
 # Stage 4 — Production runner

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DataCreditsLink } from "@/components/DataCredits";
 import { useExplain } from "@/hooks/useExplain";
 import { useExplainChat } from "@/hooks/useExplainChat";
 import type { ExplainChatMessage } from "@/lib/llm/client";
@@ -363,13 +362,10 @@ export function SparqlEditor({
   return (
     <div className="flex flex-col gap-3">
       {/* Header row */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <label className="text-xs font-semibold uppercase tracking-widest text-slate-600">
-            {t("editor.title")}
-          </label>
-          <DataCreditsLink />
-        </div>
+      <div className="flex items-center justify-between">
+        <label className="text-xs font-semibold uppercase tracking-widest text-slate-600">
+          {t("editor.title")}
+        </label>
         <button
           onClick={onExecute}
           disabled={isPending || !value.trim()}

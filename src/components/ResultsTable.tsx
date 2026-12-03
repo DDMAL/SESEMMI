@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import type { SparqlResults } from "@/lib/sparql/virtuoso";
-import { DataCredits } from "@/components/DataCredits";
 import { EntityDetail } from "@/components/EntityDetail";
 import { extractQid, fetchLabels } from "@/lib/wikidata";
 import { useI18n } from "@/lib/i18n/context";
@@ -25,16 +24,14 @@ function ResultsShell({
   children: React.ReactNode;
 }) {
   const { t } = useI18n();
-
   return (
     <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="flex items-center justify-between">
         <span className="text-xs font-semibold tracking-widest text-slate-600 uppercase">
           {t("results.title")}
         </span>
-        {action && <div className="ms-auto">{action}</div>}
+        {action}
       </div>
-      <DataCredits />
       {children}
     </div>
   );

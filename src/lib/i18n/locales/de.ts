@@ -3,6 +3,7 @@ import type { Dictionary } from "../index";
 export const de: Dictionary = {
   app: {
     title: "Suchsystem für die Interoperabilität von Musikmetadaten",
+    poweredBy: "Mit Daten der LinkedMusic Database",
     language: "Sprache",
     status: { running: "läuft", ready: "bereit" },
     theme: { toLight: "Zu hellem Modus wechseln", toDark: "Zu dunklem Modus wechseln" },
@@ -77,38 +78,6 @@ export const de: Dictionary = {
     send: "Senden",
     regenerate: "SPARQL mit diesen Anpassungen neu generieren ↑",
     thinking: "Denkt nach…",
-  },
-  credits: {
-    title: "Datenquellen und Downloads",
-    intro:
-      "LinkedMusic Database 1.1 enthält bearbeitete Katalogmetadaten aus diesen zwölf Sammlungen. Die Veröffentlichung enthält die RDF-Dateien und ausführliche Zitierhinweise in NOTICE.md. Für verlinkte Bilder, Noten und Aufnahmen gelten eigene Bedingungen.",
-    release: "LinkedMusic Database 1.1 auf Zenodo öffnen",
-    downloadWeimar: "Weimar-Daten herunterladen (.ttl)",
-    sources: {
-      cantusDb:
-        "Nennen Sie Ruth Steiner, Terence Bailey und Debra Lacoste (Leitung), Jan Koláček und McGill DDMAL (Entwicklung) sowie Digital Analysis of Chant Transmission (DACT) unter Jennifer Bain. Nennen Sie bei Inventaren die Verantwortlichen für Indexierung und Redaktion, den Permalink und das Abrufdatum. Geben Sie Bearbeitungen unter derselben Lizenz für nichtkommerzielle Zwecke weiter.",
-      cantusIndex:
-        "Nennen Sie Debra Lacoste, Jan Koláček, DACT sowie die beteiligten Datenbanken und Mitwirkenden. Behalten Sie Cantus-IDs und Quellenlinks bei. Geben Sie Bearbeitungen unter derselben Lizenz für nichtkommerzielle Zwecke weiter.",
-      diamm:
-        "DIAMM hat LinkedMusic die Veröffentlichung dieses Katalogexports auf Zenodo gestattet. Nennen Sie DIAMM und verlinken Sie die verwendeten Datensätze. Wenden Sie sich zur weiteren Nutzung an DIAMM und für Manuskriptbilder an die besitzende Institution.",
-      digThatLick:
-        "Nennen Sie Dig That Lick und zitieren Sie Dixon et al. (2021), History of Recorded Jazz: DTL1000, 1920–2020. Beachten Sie für die Solo- und Trackmetadaten die Bedingungen des ursprünglichen Datensatzes.",
-      jukebox:
-        "Nennen Sie Global Jukebox, die Association for Cultural Equity, Alan Lomax und die ursprünglichen Forschenden. Zitieren Sie die verwendeten Datensätze und Wood et al. (2022) mit Projekt-URL und Abrufdatum. CC BY gilt für die beschreibenden Metadaten.",
-      musicBrainz:
-        "Nennen Sie MusicBrainz und die Mitwirkenden über die MetaBrainz Foundation. Die Kerndaten stehen unter CC0, die von Nutzenden beigetragenen Genrezuordnungen unter CC BY-NC-SA 3.0. Kennzeichnen Sie Änderungen und geben Sie bearbeitete Zuordnungen unter derselben Lizenz für nichtkommerzielle Zwecke weiter.",
-      apSearch:
-        "Nennen Sie NFDI4Culture, Arab Phonogram Search, die BBAW und die beteiligten Archive, darunter das Endangered Languages Archive und die Staatlichen Museen zu Berlin. CC0 gilt für die integrierten Metadaten. Rechte am beschriebenen Material stehen im jeweiligen Datensatz.",
-      detmold:
-        "Nennen Sie NFDI4Culture und das Projekt Detmolder Hoftheater am Musikwissenschaftlichen Seminar Detmold/Paderborn. CC0 gilt für die integrierten Metadaten. Rechte am beschriebenen Material stehen im jeweiligen Datensatz.",
-      musiconn:
-        "Nennen Sie NFDI4Culture, musiconn.performance und die SLUB Dresden. CC0 gilt für die integrierten Metadaten. Rechte am beschriebenen Material stehen im jeweiligen Datensatz.",
-      rism: "Nennen Sie RISM bei der Veröffentlichung von Katalogdaten oder Abfrageergebnissen. Geben Sie Typ, ID und Permalink des Datensatzes sowie nach Möglichkeit Institutionssigel und Signatur an.",
-      simssa:
-        "SIMSSA hat LinkedMusic die Verbreitung dieses Katalogexports gestattet. Nennen Sie das Projekt SIMSSA Database und bewahren Sie Quellenangaben und Bedingungen der Ursprungskataloge. Prüfen Sie die Lizenz jeder Partitur und jeder verlinkten Datei.",
-      weimar:
-        "Enthält Informationen aus der Weimar Jazz Database, © 2012–2017 The Jazzomat Research Project. Die RDF-Bearbeitung von LinkedMusic steht unter ODbL 1.0, die einzelnen Inhalte unter DbCL 1.0. Nennen Sie bei öffentlicher Nutzung der Ergebnisse Weimar, verlinken Sie die ODbL und bieten Sie die Bearbeitung oder die Änderungen gemäß § 4.6 an.",
-    },
   },
   results: {
     searchNotes: "Hinweise und Einschränkungen zur Suche",

@@ -3,6 +3,7 @@ import type { Dictionary } from "../index";
 export const fa: Dictionary = {
   app: {
     title: "سامانهٔ جستجو برای ارتقای هم‌کنش‌پذیری فراداده‌های موسیقی",
+    poweredBy: "با داده‌های LinkedMusic Database",
     language: "زبان",
     status: { running: "در حال اجرا", ready: "آماده" },
     theme: { toLight: "تغییر به حالت روشن", toDark: "تغییر به حالت تیره" },
@@ -76,38 +77,6 @@ export const fa: Dictionary = {
     send: "ارسال",
     regenerate: "تولید دوبارهٔ SPARQL با این اصلاحات ↑",
     thinking: "در حال فکر کردن…",
-  },
-  credits: {
-    title: "پدیدآورندگان و دریافت داده‌ها",
-    intro:
-      "در LinkedMusic Database 1.1 فراداده‌های فهرست‌نویسی این دوازده مجموعه برای انتشار آماده شده‌اند. فایل‌های RDF و راهنمای کامل استناد در NOTICE.md در همین نسخه در دسترس‌اند. تصاویر، نت‌ها و ضبط‌های پیوندشده شرایط استفادهٔ جداگانه دارند.",
-    release: "مشاهدهٔ LinkedMusic Database 1.1 در Zenodo",
-    downloadWeimar: "دریافت داده‌های وایمار (‎.ttl)",
-    sources: {
-      cantusDb:
-        "از مدیران پروژه Ruth Steiner، Terence Bailey و Debra Lacoste، توسعه‌دهندگان Jan Koláček و McGill DDMAL و پروژهٔ Digital Analysis of Chant Transmission (DACT) به سرپرستی Jennifer Bain نام ببرید. هنگام استناد به یک سیاهه، نام نمایه‌سازان و ویراستاران، پیوند پایدار و تاریخ مراجعه را ذکر کنید. نسخه‌های اقتباسی را برای استفادهٔ غیرتجاری با همان مجوز منتشر کنید.",
-      cantusIndex:
-        "از Debra Lacoste، Jan Koláček، پروژهٔ DACT و پایگاه‌ها و افرادی که در تولید رکورد سهیم بوده‌اند نام ببرید. شناسه‌های Cantus و پیوندهای منبع را حفظ کنید. نسخه‌های اقتباسی را برای استفادهٔ غیرتجاری با همان مجوز منتشر کنید.",
-      diamm:
-        "DIAMM به LinkedMusic اجازه داده است این خروجی فهرست را در Zenodo منتشر کند. نام DIAMM و پیوند رکوردهای استفاده‌شده را بیاورید. برای استفاده‌های دیگر با DIAMM و برای تصاویر نسخه‌های خطی با مؤسسهٔ نگهدارنده تماس بگیرید.",
-      digThatLick:
-        "از Dig That Lick نام ببرید و به اثر Dixon و همکاران (۲۰۲۱) با عنوان History of Recorded Jazz: DTL1000, 1920–2020 استناد کنید. برای فراداده‌های تک‌نوازی‌ها و قطعه‌ها شرایط مجموعه‌دادهٔ اصلی را رعایت کنید.",
-      jukebox:
-        "از Global Jukebox، انجمن Association for Cultural Equity، Alan Lomax و پژوهشگران اصلی نام ببرید. به مجموعه‌داده‌های استفاده‌شده و اثر Wood و همکاران (۲۰۲۲) استناد کنید و نشانی پروژه و تاریخ مراجعه را بیاورید. مجوز CC BY فراداده‌های توصیفی را پوشش می‌دهد.",
-      musicBrainz:
-        "از MusicBrainz، همکاران آن و MetaBrainz Foundation نام ببرید. داده‌های اصلی تحت CC0 هستند. انتساب‌های سبک موسیقی که کاربران افزوده‌اند تحت CC BY-NC-SA 3.0 هستند. تغییرات را مشخص کنید و نسخه‌های اقتباسی این انتساب‌ها را برای استفادهٔ غیرتجاری با همان مجوز منتشر کنید.",
-      apSearch:
-        "از NFDI4Culture، پروژهٔ Arab Phonogram Search، آکادمی BBAW و بایگانی‌های همکار، از جمله Endangered Languages Archive و Staatliche Museen zu Berlin، نام ببرید. CC0 فراداده‌های یکپارچه را پوشش می‌دهد. برای حقوق آثار توصیف‌شده به رکورد هر اثر رجوع کنید.",
-      detmold:
-        "از NFDI4Culture و پروژهٔ Detmolder Hoftheater در Musikwissenschaftliches Seminar Detmold/Paderborn نام ببرید. CC0 فراداده‌های یکپارچه را پوشش می‌دهد. برای حقوق آثار توصیف‌شده به رکورد هر اثر رجوع کنید.",
-      musiconn:
-        "از NFDI4Culture، musiconn.performance و SLUB Dresden نام ببرید. CC0 فراداده‌های یکپارچه را پوشش می‌دهد. برای حقوق آثار توصیف‌شده به رکورد هر اثر رجوع کنید.",
-      rism: "هنگام انتشار داده‌های فهرست یا نتایج پرس‌وجو از RISM نام ببرید. نوع رکورد، شناسه و پیوند پایدار آن و در صورت وجود کد مؤسسه و شمارهٔ بازیابی را ذکر کنید.",
-      simssa:
-        "SIMSSA به LinkedMusic اجازه داده است این خروجی فهرست را توزیع کند. نام پروژهٔ SIMSSA Database را بیاورید و انتساب‌ها و شرایط فهرست‌های اصلی را حفظ کنید. مجوز هر پارتیتور یا فایل پیوندشده را بررسی کنید.",
-      weimar:
-        "شامل اطلاعات Weimar Jazz Database، © 2012–2017 The Jazzomat Research Project. اقتباس RDF از LinkedMusic تحت ODbL 1.0 و محتوای هر مدخل تحت DbCL 1.0 است. هنگام استفادهٔ عمومی از نتایج، نام وایمار و پیوند ODbL را بیاورید و نسخهٔ مشتق‌شده یا تغییرات واجد شرایط را مطابق بند ۴٫۶ در دسترس قرار دهید.",
-    },
   },
   results: {
     searchNotes: "یادداشت‌ها و محدودیت‌های جستجو",
