@@ -67,6 +67,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Configure kubeconfig
         run: |
           mkdir -p ~/.kube
@@ -79,7 +81,8 @@ jobs:
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           TAG="sha-${{ github.sha }}"
-          kubectl set image deployment/app "app=ghcr.io/${OWNER}/sesemmi-app@${APP_DIGEST:?missing app image digest}" -n sesemmi
+          kubectl set image --local -f k8s/app.yaml "app=ghcr.io/${OWNER}/sesemmi-app@${APP_DIGEST:?missing app image digest}" -o yaml |
+            kubectl apply -f -
           kubectl set image deployment/llm "llm=ghcr.io/${OWNER}/sesemmi-llm:${TAG}" -n sesemmi
 
       - name: Wait for rollout
