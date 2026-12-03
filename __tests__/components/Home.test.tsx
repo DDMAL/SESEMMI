@@ -10,8 +10,9 @@ it("links to the database once, beside the application name", () => {
     </Providers>,
   );
   const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
-  expect(header).toContain("Powered by the LinkedMusic Database</a>");
-  expect(header).toContain('href="/linkedmusic-database"');
-  expect(html.match(/href="\/linkedmusic-database"/g)).toHaveLength(1);
+  expect(header).toMatch(
+    /<a href="https:\/\/zenodo\.org\/records\/\d+[^"]*"[^>]*>Powered by the LinkedMusic Database<\/a>/,
+  );
+  expect(html.match(/href="https:\/\/zenodo\.org\/records\//g)).toHaveLength(1);
   expect(html).not.toContain("#data-credits");
 });
