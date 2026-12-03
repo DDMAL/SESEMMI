@@ -75,7 +75,7 @@ export default function Home() {
 
       {/* Header */}
       <header
-        className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3"
+        className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:flex sm:px-6 sm:py-3"
         style={{
           background: "var(--header-bg)",
           backdropFilter: "blur(20px)",
@@ -98,11 +98,22 @@ export default function Home() {
             />
           </svg>
           <span className="truncate text-sm font-semibold tracking-wide text-slate-700">
-            {t("app.title")}
+            <abbr className="no-underline lg:hidden" title={t("app.title")}>
+              SESEMMI
+            </abbr>
+            <span className="hidden lg:inline">{t("app.title")}</span>
           </span>
         </div>
+        <a
+          href="/linkedmusic-database"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="col-span-2 row-start-2 ms-8 w-fit text-xs text-indigo-600 underline underline-offset-2 hover:text-indigo-700 sm:ms-0 sm:shrink-0"
+        >
+          {t("app.poweredBy")}
+        </a>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 sm:ms-auto sm:gap-3">
           <ThemeToggle />
           <LanguageSwitcher />
           <div className="flex items-center gap-2">

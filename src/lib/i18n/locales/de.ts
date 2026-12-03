@@ -3,6 +3,7 @@ import type { Dictionary } from "../index";
 export const de: Dictionary = {
   app: {
     title: "Suchsystem für die Interoperabilität von Musikmetadaten",
+    poweredBy: "Mit Daten der LinkedMusic Database",
     language: "Sprache",
     status: { running: "läuft", ready: "bereit" },
     theme: { toLight: "Zu hellem Modus wechseln", toDark: "Zu dunklem Modus wechseln" },

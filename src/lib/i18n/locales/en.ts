@@ -5,6 +5,7 @@
 export const en = {
   app: {
     title: "Search Engine System for Enhancing Music Metadata Interoperability",
+    poweredBy: "Powered by the LinkedMusic Database",
     language: "Language",
     status: { running: "running", ready: "ready" },
     theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },

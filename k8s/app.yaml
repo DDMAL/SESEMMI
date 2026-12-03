@@ -17,6 +17,14 @@ spec:
     spec:
       imagePullSecrets:
         - name: ghcr-pull-secret
+      volumes:
+        - name: linkedmusic-preview
+          secret:
+            secretName: linkedmusic-preview
+            optional: true
+            items:
+              - key: url
+                path: url
       containers:
         - name: app
           image: ghcr.io/ddmal/sesemmi-app:main
@@ -24,6 +32,13 @@ spec:
           ports:
             - name: http
               containerPort: 3000
+          env:
+            - name: LINKEDMUSIC_REVIEW_URL_FILE
+              value: /run/secrets/linkedmusic/url
+          volumeMounts:
+            - name: linkedmusic-preview
+              mountPath: /run/secrets/linkedmusic
+              readOnly: true
           envFrom:
             - configMapRef:
                 name: sesemmi-config
@@ -51,19 +66,3 @@ spec:
             limits:
               cpu: "1"
               memory: "512Mi"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: app
-  namespace: sesemmi
-  labels:
-    app.kubernetes.io/name: app
-spec:
-  type: ClusterIP
-  selector:
-    app.kubernetes.io/name: app
-  ports:
-    - name: http
-      port: 80
-      targetPort: 3000

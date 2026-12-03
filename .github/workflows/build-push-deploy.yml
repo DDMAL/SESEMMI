@@ -12,6 +12,8 @@ jobs:
   build:
     name: Build ${{ matrix.name }}
     runs-on: ubuntu-latest
+    outputs:
+      app_digest: ${{ matrix.name == 'sesemmi-app' && steps.image.outputs.digest || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,6 +49,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
+        id: image
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
@@ -64,6 +67,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Configure kubeconfig
         run: |
           mkdir -p ~/.kube
@@ -71,11 +76,14 @@ jobs:
           chmod 600 ~/.kube/config
 
       - name: Roll deployments to the built image
+        env:
+          APP_DIGEST: ${{ needs.build.outputs.app_digest }}
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           TAG="sha-${{ github.sha }}"
-          kubectl set image deployment/app app=ghcr.io/${OWNER}/sesemmi-app:${TAG} -n sesemmi
-          kubectl set image deployment/llm llm=ghcr.io/${OWNER}/sesemmi-llm:${TAG} -n sesemmi
+          kubectl set image --local -f k8s/app.yaml "app=ghcr.io/${OWNER}/sesemmi-app@${APP_DIGEST:?missing app image digest}" -o yaml |
+            kubectl apply -f -
+          kubectl set image deployment/llm "llm=ghcr.io/${OWNER}/sesemmi-llm:${TAG}" -n sesemmi
 
       - name: Wait for rollout
         run: |

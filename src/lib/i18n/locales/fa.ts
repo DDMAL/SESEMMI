@@ -3,6 +3,7 @@ import type { Dictionary } from "../index";
 export const fa: Dictionary = {
   app: {
     title: "سامانهٔ جستجو برای ارتقای هم‌کنش‌پذیری فراداده‌های موسیقی",
+    poweredBy: "با داده‌های LinkedMusic Database",
     language: "زبان",
     status: { running: "در حال اجرا", ready: "آماده" },
     theme: { toLight: "تغییر به حالت روشن", toDark: "تغییر به حالت تیره" },
